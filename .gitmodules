@@ -1,3 +1,0 @@
-[submodule "lib/lufa"]
-	path = lib/lufa
-	url = https://github.com/abcminiuser/lufa.git

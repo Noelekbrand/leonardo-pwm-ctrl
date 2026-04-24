@@ -8,27 +8,8 @@ TIMEOUT = 2
 
 def open_port(PORT, BAUD, TIMEOUT):
     ser = serial.Serial(port=PORT, baudrate=BAUD, timeout=TIMEOUT)
-    time.sleep(4)
+    time.sleep(3)
     return ser
-
-
-def wait_for_boot(ser):
-    deadline = time.time() + 10
-    while time.time() < deadline:
-        byteline = ser.readline()
-        stringline = byteline.decode().strip()
-        if stringline:
-            print(f"Leonardo: {stringline}")
-        if stringline == "BOOT OK":
-            print("Leonardo ready")
-            return True
-    # BOOT OK miss
-    print("BOOT OK missed, testing communication...")
-    response = send_command(ser, "STATUS")
-    if response.startswith("STATUS"):
-        print("Leonardo responded, continuing")
-        return True
-    return False
 
 def send_command(ser, cmd):
     bytecmd  = (cmd + "\n").encode()
@@ -56,8 +37,6 @@ def main():
         sys.exit(1)
 
     with open_port(PORT, BAUD, TIMEOUT) as ser:
-        if not wait_for_boot(ser):          
-            sys.exit(1)
         response = send_command(ser, f"SET_BRIGHTNESS {brightness}")  
         print(f"Response: {response}")
         if response == "ACK":

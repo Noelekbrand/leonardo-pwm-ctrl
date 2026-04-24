@@ -8,7 +8,7 @@ TIMEOUT = 2
 
 def open_port(PORT, BAUD, TIMEOUT):
     ser = serial.Serial(port=PORT, baudrate=BAUD, timeout=TIMEOUT)
-    time.sleep(2)
+    time.sleep(4)
     return ser
 
 

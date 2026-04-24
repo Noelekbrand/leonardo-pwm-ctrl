@@ -13,7 +13,7 @@ def open_port(PORT, BAUD, TIMEOUT):
 
 
 def wait_for_boot(ser):
-    deadline = time.time() + 10 # ge Leonardo 10 sekunder totalt
+    deadline = time.time() + 10
     while time.time() < deadline:
         byteline = ser.readline()
         stringline = byteline.decode().strip()
@@ -22,7 +22,12 @@ def wait_for_boot(ser):
         if stringline == "BOOT OK":
             print("Leonardo ready")
             return True
-    print("Timeout reached: No answer")
+    # BOOT OK miss
+    print("BOOT OK missed, testing communication...")
+    response = send_command(ser, "STATUS")
+    if response.startswith("STATUS"):
+        print("Leonardo responded, continuing")
+        return True
     return False
 
 def send_command(ser, cmd):

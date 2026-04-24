@@ -7,7 +7,7 @@ BAUD = 115200
 TIMEOUT = 2
 
 def open_port(PORT, BAUD, TIMEOUT):
-    return serial.Serial(PORT, BAUD, TIMEOUT)
+    return serial.Serial(port=PORT, baudrate=BAUD, timeout=TIMEOUT)
 
 
 def wait_for_boot(ser):

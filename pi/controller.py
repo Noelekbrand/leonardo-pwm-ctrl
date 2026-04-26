@@ -26,6 +26,15 @@ def poll_until_steady(ser):
             return True
         time.sleep(1)
 
+def poll_until_idle(ser):
+    while True:
+        response = send_command(ser, "STATUS")
+        parts = response.split()
+        print(f"State: {response}")
+        if len(parts) >= 2 and parts[1] == "IDLE":
+            return True
+        time.sleep(1)
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: python3 controller.py <0-100>")

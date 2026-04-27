@@ -85,6 +85,9 @@ def test_sequence(ser):
     parts = response.split()
     test("SEQUENCE MODE", parts[14] == "SEQUENCE")
 
+    print("Waiting for sequence to run...")
+    time.sleep(8)
+
     ack = send_command(ser, "SEQUENCE STOP")
     test("ACK received", ack == "ACK")
     poll_until_all_idle(ser)

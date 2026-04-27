@@ -61,7 +61,7 @@ def test_led(ser, led_index):
     #0 from STEADY
     ack = send_command(ser, f"{cmd} 0")
     test(f"{cmd} ACK received", ack == "ACK")
-    poll_until_all_idle(ser, led_index)
+    poll_until_all_idle(ser)
     response = send_command(ser,  "STATUS")
     parts = response.split()
     test("IDLE state from STEADY", parts[state_index] == "IDLE")
